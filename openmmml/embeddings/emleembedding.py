@@ -92,7 +92,7 @@ class EMLEEmbedding(Embedding):
             try:
                 modelPath = args["embeddingModelPath"]
             except KeyError:
-                raise ValueError("For the emle embedding method, an embeddingModelPath must be provided")
+                raise ValueError("For a custom EMLE model, embeddingModelPath must be provided")
         else:
             raise ValueError(f"Unrecognized embedding name {self.name!r} for EMLE (recognized names are emle-1.0, emle)")
 
@@ -155,7 +155,10 @@ class EMLEEmbedding(Embedding):
         mmAtomList = sorted(set(range(numAtoms)) - mlAtomSet)
         topologyAtoms = list(topology.atoms())
 
-        atomicNumbers = torch.tensor([topologyAtoms[atom].element.atomic_number for atom in atoms], device=device, dtype=int)
+        elements = [topologyAtoms[atom].element for atom in atoms]
+        if None in elements:
+            raise ValueError("EMLE requires every Atom in the ML region to have an element specified.")
+        atomicNumbers = torch.tensor([e.atomic_number for e in elements], device=device, dtype=int)
         mlCharge = sum(allCharges[atom] for atom in atoms)
         mmCharges = torch.tensor([allCharges[atom] for atom in mmAtomList], device=device)
         mlIndices = torch.tensor(atoms, device=device, dtype=int)
