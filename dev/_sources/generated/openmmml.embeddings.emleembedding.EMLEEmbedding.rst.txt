@@ -1,0 +1,23 @@
+﻿openmmml.embeddings.emleembedding.EMLEEmbedding
+===============================================
+
+.. currentmodule:: openmmml.embeddings.emleembedding
+
+.. autoclass:: EMLEEmbedding
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~EMLEEmbedding.__init__
+      ~EMLEEmbedding.createMixedSystem
+   
+   
+
+   
+   
+   

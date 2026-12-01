@@ -54,5 +54,7 @@ Embeddings
     :nosignatures:
 
     
+      openmmml.embeddings.emleembedding.EMLEEmbedding
+    
       openmmml.embeddings.mechanicalembedding.MechanicalEmbedding
     

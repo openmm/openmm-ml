@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>User Guide &#8212; OpenMM ML 1.8dev_cbcf267 documentation</title>
+    <title>User Guide &#8212; OpenMM ML 1.8dev_ea8dacd documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=53c93dbe"></script>
+    <script src="_static/documentation_options.js?v=ccdb0cd4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'userguide';</script>
@@ -1118,6 +1118,59 @@ atoms and bonds leaving the region.</p></li>
 </ul>
 </section>
 </section>
+<section id="emle">
+<h3>EMLE<a class="headerlink" href="#emle" title="Link to this heading">#</a></h3>
+<p>OpenMM-ML supports the EMLE (Electrostatic Machine Learning Embedding) method through an interface with the
+<a class="reference external" href="https://chemle.github.io/emle-engine/">EMLE-Engine</a> package.  The following embedding names are supported.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">emle-1.0</span></code></p></td>
+<td><p>Default pretrained <a class="reference external" href="https://github.com/chemle/emle-models">EMLE</a> model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">emle</span></code></p></td>
+<td><p>Use a custom EMLE-Engine model loaded from a local file.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The following extra keyword arguments are recognized by the embedding:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">embeddingModelPath</span></code></p></td>
+<td><p>Path to a local model, only used (and required) if <code class="docutils literal notranslate"><span class="pre">emle</span></code> is given as the embedding name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td><p>The desired EMLE embedding method: can be <code class="docutils literal notranslate"><span class="pre">'electrostatic'</span></code> (default), <code class="docutils literal notranslate"><span class="pre">'mechanical'</span></code>, or <code class="docutils literal notranslate"><span class="pre">'nonpol'</span></code>.  See the <a class="reference external" href="https://chemle.github.io/emle-engine/api/index_models.html#emle.models.EMLE">EMLE-Engine API documentation</a> for more details.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alphaMode</span></code></p></td>
+<td><p>The mode for computing atomic polarizabilities: can be <code class="docutils literal notranslate"><span class="pre">'fixed'</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">'flexible'</span></code>.  See the <a class="reference external" href="https://chemle.github.io/emle-engine/api/index_models.html#emle.models.EMLE">EMLE-Engine API documentation</a> for more details.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cutoffDistance</span></code></p></td>
+<td><p>The cutoff distance for EMLE.  Must be an <code class="docutils literal notranslate"><span class="pre">openmm.unit.Quantity</span></code> with distance units.  Beyond this distance from the ML region, MM atoms will not have an effect.  The default value is 0.9 nm for non-periodic systems, and the MM nonbonded cutoff for periodic systems.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">switchingDistance</span></code></p></td>
+<td><p>The switching distance for EMLE.  Must be an <code class="docutils literal notranslate"><span class="pre">openmm.unit.Quantity</span></code> with distance units.  Between this distance and the cutoff distance from the ML region, the effect of MM atoms will go smoothly to zero.  The default value is 80% of the cutoff distance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">precision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'single'</span></code> for single precision or <code class="docutils literal notranslate"><span class="pre">'double'</span></code> for double precision.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">device</span></code></p></td>
+<td><p>The PyTorch device to perform calculations on, either a <code class="docutils literal notranslate"><span class="pre">torch.device</span></code> object or a string (such as <code class="docutils literal notranslate"><span class="pre">'cuda'</span></code> or <code class="docutils literal notranslate"><span class="pre">'cpu'</span></code>.)  If omitted, a device is chosen automatically.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 </section>
 <section id="other-packages">
 <h2>Other Packages<a class="headerlink" href="#other-packages" title="Link to this heading">#</a></h2>
@@ -1202,6 +1255,7 @@ OpenMM-ML.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#molecules-spanning-the-ml-mm-region">Molecules Spanning the ML-MM Region</a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#emle">EMLE</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-packages">Other Packages</a></li>
