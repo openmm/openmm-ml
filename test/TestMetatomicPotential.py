@@ -14,6 +14,10 @@ from openmm import app, unit
 
 from openmmml import MLPotential
 
+# metatomic-torch >=0.2 keeps the TorchScript capabilities as LegacyModelCapabilities;
+# ModelCapabilities is the metatomic-core class there
+ModelCapabilities = getattr(mta, "LegacyModelCapabilities", mta.ModelCapabilities)
+
 PLATFORMS = [mm.Platform.getPlatform(i) for i in range(mm.Platform.getNumPlatforms())]
 TEST_DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
@@ -251,7 +255,7 @@ def _atomistic_model(model, atomic_types, interaction_range=0.0, outputs=None):
     if outputs is None:
         outputs = {"energy": mta.ModelOutput(unit="kJ/mol", sample_kind="system")}
 
-    capabilities = mta.ModelCapabilities(
+    capabilities = ModelCapabilities(
         outputs=outputs,
         atomic_types=sorted(set(atomic_types)),
         interaction_range=interaction_range,
