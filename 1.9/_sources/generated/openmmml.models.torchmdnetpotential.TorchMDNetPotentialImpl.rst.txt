@@ -1,0 +1,32 @@
+﻿openmmml.models.torchmdnetpotential.TorchMDNetPotentialImpl
+===========================================================
+
+.. currentmodule:: openmmml.models.torchmdnetpotential
+
+.. autoclass:: TorchMDNetPotentialImpl
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~TorchMDNetPotentialImpl.__init__
+      ~TorchMDNetPotentialImpl.addForces
+      ~TorchMDNetPotentialImpl.createMixedSystem
+      ~TorchMDNetPotentialImpl.getMLLongRange
+      ~TorchMDNetPotentialImpl.getSupportedEmbeddings
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~TorchMDNetPotentialImpl.KNOWN_MODELS
+   
+   
