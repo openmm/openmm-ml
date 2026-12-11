@@ -6,7 +6,7 @@ from setuptools import setup, find_packages
 DOCLINES = __doc__.split("\n")
 
 ########################
-__version__ = '1.8'
+__version__ = '1.9'
 VERSION = __version__
 ISRELEASED = False
 ########################
