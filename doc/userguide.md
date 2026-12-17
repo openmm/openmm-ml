@@ -164,7 +164,7 @@ When using NequIP models, the following extra keyword arguments to `createSystem
 | Argument | Description |
 | --- | --- |
 | `precision` | The numerical precision of the model. Supported options are `'single'` and `'double'`.  If `None`, the default precision of the model is used. |
- | `atomTypes` | A list of integers corresponding to the NequiIP atom type for each ML atom in the system.  This is only required if the model was trained with custom atom types. If `None`, the atomic number is used to determine the atom type. This list should have the same length as the number of ML atoms in the system. |
+ | `atomTypes` | A list of integers corresponding to the NequIP atom type for each ML atom in the system.  This is only required if the model was trained with custom atom types. If `None`, the atomic number is used to determine the atom type. This list should have the same length as the number of ML atoms in the system. |
 | `device` | The PyTorch device to perform calculations on, either a `torch.device` object or a string (such as `'cuda'` or `'cpu'`.)  If omitted, a device is chosen automatically. |
 
 ### TorchANI
@@ -376,7 +376,7 @@ periodic image.  In this case, the interaction between the ML subset and all of 
 using the MM force field when using mechanical embedding.
 
 For the pretrained models supported by OpenMM-ML, this behavior is selected automatically.  However, for custom models
-(*e.g.*, the ASE, DeePMD, and NequIP interfaces, and non-pretrained FeNNix, MACE, and TorchMDNet models) it is necessary
+(*e.g.*, the ASE, DeePMD, and NequIP interfaces, and non-pretrained FeNNix, MACE, and TorchMD-Net models) it is necessary
 to specify which behavior your model uses when doing mechanical embedding in a periodic system.  To do so, pass
 `mlLongRange=False` to `createMixedSystem()` if your model is not long-range, and `mlLongRange=True` if it is.  An error
 will be raised to inform you if this information is needed and not provided; OpenMM-ML will not assume either choice
