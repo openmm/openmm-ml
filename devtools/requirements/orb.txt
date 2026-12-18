@@ -1,2 +1,3 @@
 pytest
 orb-models
+torch<2.16
