@@ -251,7 +251,7 @@ class MACEPotentialImpl(MLPotentialImpl):
 def _computeMACE(state, model, ptr, atomicNumbers, node_attrs, batch, pbc, returnEnergyType, charge, multiplicity, periodic):
     import torch
     from mace.data.neighborhood import get_neighborhood
-    energyScale = 96.4853
+    energyScale = (unit.ev/unit.item).conversion_factor_to(unit.kilojoules_per_mole)
     lengthScale = 10.0
     positions = state.getPositions(asNumpy=True).value_in_unit(unit.angstrom)
     if periodic:
