@@ -138,5 +138,6 @@ class TestMACE:
         # The energy should be physically meaningful under both precisions
         assert np.isfinite(energyML), \
             "Energy is not finite under precision {}".format(precision)
-        assert np.isclose(energyML, self.refEnergyForce['toluene', 'mace-off23-small'][0], rtol=1e-6),\
+        rtol = 1e-6 if precision == "single" else 1e-7
+        assert np.isclose(energyML, self.refEnergyForce['toluene', 'mace-off23-small'][0], rtol=rtol),\
             "Energy is not close to reference under precision {}".format(precision)
